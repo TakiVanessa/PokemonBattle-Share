@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "species": [
+    {
+      "id": 1,
+      "name_key": "bulbasaur",
+      "generation": 1,
+      "stats": { "hp": 45, "atk": 49, "def": 49, "spa": 65, "spd": 65, "spe": 45 }
+    },
+    {
+      "id": 25,
+      "name_key": "pikachu",
+      "generation": 1,
+      "stats": { "hp": 35, "atk": 55, "def": 40, "spa": 50, "spd": 50, "spe": 90 }
+    },
+    {
+      "id": 252,
+      "name_key": "treecko",
+      "generation": 3,
+      "stats": { "hp": 40, "atk": 45, "def": 35, "spa": 65, "spd": 55, "spe": 70 }
+    }
+  ]
+}
