@@ -1,13 +1,23 @@
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { describe, it, expect } from "vitest";
 
-import { loadCatalog } from "./catalog.js";
+import { loadCatalog, loadCatalogFromJson } from "./catalog.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const samplePath = join(__dirname, "..", "data", "rpg", "species.sample.json");
+
+describe("loadCatalogFromJson", () => {
+  it("matches loadCatalog from file", () => {
+    const text = readFileSync(samplePath, "utf8");
+    const a = loadCatalogFromJson(text);
+    const b = loadCatalog(samplePath);
+    expect(a.allIdsInGenerations([1, 2, 3])).toEqual(b.allIdsInGenerations([1, 2, 3]));
+  });
+});
 
 describe("loadCatalog", () => {
   it("loads JSON from path with at least one species", () => {
