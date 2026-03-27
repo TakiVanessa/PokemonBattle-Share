@@ -7,7 +7,8 @@
     "sync:species": "tsx scripts/sync-species-gen123.ts",
     "dev:rpg": "vite --config ./vite.config.rpg.ts",
     "prebuild:rpg": "node ./scripts/prepare-web-public-data.mjs",
-    "build:rpg": "npm run prebuild:rpg && vite build --config ./vite.config.rpg.ts"
+    "build:rpg": "npm run prebuild:rpg && vite build --config ./vite.config.rpg.ts",
+    "verify:rpg": "npm run test:rpg && npx tsc -p tsconfig.web-rpg.json && npm run build:rpg"
   },
   "devDependencies": {
     "vite": "^6.2.2",
