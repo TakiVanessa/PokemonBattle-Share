@@ -145,24 +145,95 @@ button:disabled {
   gap: 0.5rem;
 }
 
-.s2-stub h1 {
+.battle h1 {
   font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.battle-meta,
+.battle-turn {
+  font-size: 0.875rem;
+  color: #3f3f46;
+  margin: 0 0 0.5rem;
+}
+
+.battle-field {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 36rem) {
+  .battle-field {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.battle-side h2 {
+  font-size: 0.8125rem;
+  margin: 0 0 0.25rem;
+  color: #52525b;
+}
+
+.poke-name {
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.hpbar {
+  height: 0.5rem;
+  background: #e4e4e7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hpbar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #86efac);
+  border-radius: 999px;
+  transition: width 0.15s ease-out;
+}
+
+.hp-text {
+  font-size: 0.75rem;
+  color: #52525b;
+  margin: 0.25rem 0 0.35rem;
+}
+
+.bench-hint {
+  font-size: 0.75rem;
+  color: #71717a;
+  margin: 0 0 0.5rem;
+}
+
+.move-grid {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.move-btn {
+  width: 100%;
+  text-align: left;
+  font-size: 0.8125rem;
+}
+
+.battle-err {
+  color: #b91c1c;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.result h1 {
+  font-size: 1.25rem;
   font-weight: 600;
 }
 
-.s2-stub .meta {
-  color: #52525b;
-  font-size: 0.875rem;
+.result-winner {
+  font-size: 1rem;
+  margin: 1rem 0;
 }
 
-.stub-teams {
+.result-actions {
   margin-top: 1rem;
-  display: grid;
-  gap: 1rem;
-}
-
-.stub-teams .ids {
-  font-size: 0.75rem;
-  word-break: break-all;
-  color: #3f3f46;
 }
