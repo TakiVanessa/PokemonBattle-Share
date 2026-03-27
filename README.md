@@ -1,17 +1,28 @@
-# PokemonBattle-Share
+# PokemonBattle（RPG 线工程）
 
-宝可梦卡牌对战项目（规划与规格阶段）。设计文档见 [`docs/superpowers/specs/`](docs/superpowers/specs/README.md)。
+本目录为 **RPG 向** 实现：`engine-rpg/`（纯逻辑 + Vitest）、`web-rpg/`（Vite）、`data/rpg/`（物种缓存）、`scripts/sync-species-gen123.ts`。
 
-## RPG 线（`engine-rpg` / `web-rpg`）
+与 **PTCG 向 MVP**（`engine/` 与 `web/` 六球热座）**并行**，规则与入口不同；仓库根目录 `README.md` 有对照说明。
 
-首次拉取第 1～3 世代物种缓存（需网络，约 2～5 分钟，受 PokeAPI 与本地间隔限制）：
+## 前置：物种缓存
+
+首次或 CI 无缓存时（`data/rpg/species.json` 默认不入库）：
 
 ```bash
 npm install
 npm run sync:species
 ```
 
-生成 `data/rpg/species.json`（已 `.gitignore`，不入库）。开发可用小样本 `data/rpg/species.sample.json`。
+生成约第 1～3 世代物种表；也可仅用 `data/rpg/species.sample.json` 做引擎小样本测试。
+
+## 脚本
+
+| 命令 | 说明 |
+|------|------|
+| `npm run dev:rpg` | 启动 Vite（`web-rpg`），浏览器访问终端提示的 URL |
+| `npm run build:rpg` | 构建到 `dist-rpg/`（会先尝试拷贝 `species.json` 到 `web-rpg/public/data/rpg/`） |
+| `npm run test:rpg` | `vitest run --config vitest.config.rpg.ts` |
+| `npm run sync:species` | 拉取 PokeAPI，写入 `data/rpg/species.json` |
 
 ## 远程仓库
 
