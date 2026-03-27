@@ -121,6 +121,25 @@ describe("applyTurn / speed order / validation", () => {
 });
 
 describe("KO queue", () => {
+  it("skips bench Pokémon that are already at 0 HP when promoting", () => {
+    const p0Team = sixOf((i) => ({
+      speciesId: 10 + i,
+      stats: stats({ hp: i === 0 ? 1 : 80, spe: 50, def: 30 }),
+      moves: [{ power: 40 }, { power: 40 }, { power: 40 }, { power: 40 }],
+    }));
+    const p1Team = sixOf((i) => ({
+      speciesId: 500 + i,
+      stats: stats({ hp: 100, spe: 60, def: 10 }),
+      moves: [{ power: 120 }, { power: 40 }, { power: 40 }, { power: 40 }],
+    }));
+    const s0 = initBattle(p0Team, p1Team);
+    s0.p0.bench[0]!.currentHp = 0;
+    const r = applyTurn(s0, { p0MoveIndex: 0, p1MoveIndex: 0 });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.state.p0.active?.speciesId).toBe(12);
+  });
+
   it("when active faints, promotes the front of bench", () => {
     const p0Team = sixOf((i) => ({
       speciesId: 10 + i,
@@ -163,6 +182,23 @@ describe("winner", () => {
     }
     expect(s.winner).toBe("P0");
     expect(hasLiving(s.p1)).toBe(false);
+  });
+});
+
+describe("default moves isolation", () => {
+  it("does not share move objects between Pokémon using built-in defaults", () => {
+    const p0Team = sixOf((i) => ({
+      speciesId: 1 + i,
+      stats: stats({ hp: 40, spe: 50 }),
+    }));
+    const p1Team = sixOf((i) => ({
+      speciesId: 100 + i,
+      stats: stats({ hp: 40, spe: 50 }),
+    }));
+    const s = initBattle(p0Team, p1Team);
+    s.p0.active!.moves[0]!.power = 999;
+    expect(s.p0.bench[0]!.moves[0]!.power).toBe(40);
+    expect(s.p1.active!.moves[0]!.power).toBe(40);
   });
 });
 

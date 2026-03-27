@@ -68,12 +68,14 @@ export function cloneBattleState(state: RpgBattleState): RpgBattleState {
   };
 }
 
-const DEFAULT_MOVES: BattlePokemon["moves"] = [
-  { power: 40 },
-  { power: 40 },
-  { power: 40 },
-  { power: 40 },
-];
+function defaultMoves(): BattlePokemon["moves"] {
+  return [
+    { power: 40 },
+    { power: 40 },
+    { power: 40 },
+    { power: 40 },
+  ] as BattlePokemon["moves"];
+}
 
 function buildMon(input: {
   speciesId: SpeciesId;
@@ -89,7 +91,7 @@ function buildMon(input: {
           { ...input.moves[2]! },
           { ...input.moves[3]! },
         ] as BattlePokemon["moves"])
-      : DEFAULT_MOVES;
+      : defaultMoves();
   return {
     instanceId: nextInstanceId++,
     speciesId: input.speciesId,
