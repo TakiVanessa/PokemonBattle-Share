@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "species": [
+    {
+      "id": 1,
+      "name_key": "bulbasaur",
+      "name_zh": "妙蛙种子",
+      "generation": 1,
+      "types": ["grass", "poison"],
+      "stats": { "hp": 45, "atk": 49, "def": 49, "spa": 65, "spd": 65, "spe": 45 }
+    },
+    {
+      "id": 4,
+      "name_key": "charmander",
+      "name_zh": "小火龙",
+      "generation": 1,
+      "types": ["fire"],
+      "stats": { "hp": 39, "atk": 52, "def": 43, "spa": 60, "spd": 50, "spe": 65 }
+    },
+    {
+      "id": 7,
+      "name_key": "squirtle",
+      "name_zh": "杰尼龟",
+      "generation": 1,
+      "types": ["water"],
+      "stats": { "hp": 44, "atk": 48, "def": 65, "spa": 50, "spd": 64, "spe": 43 }
+    },
+    {
+      "id": 25,
+      "name_key": "pikachu",
+      "name_zh": "皮卡丘",
+      "generation": 1,
+      "types": ["electric"],
+      "stats": { "hp": 35, "atk": 55, "def": 40, "spa": 50, "spd": 50, "spe": 90 }
+    },
+    {
+      "id": 144,
+      "name_key": "articuno",
+      "name_zh": "急冻鸟",
+      "generation": 1,
+      "types": ["ice", "flying"],
+      "is_legendary": true,
+      "stats": { "hp": 90, "atk": 85, "def": 100, "spa": 95, "spd": 125, "spe": 85 }
+    },
+    {
+      "id": 151,
+      "name_key": "mew",
+      "name_zh": "梦幻",
+      "generation": 1,
+      "types": ["psychic"],
+      "is_mythical": true,
+      "stats": { "hp": 100, "atk": 100, "def": 100, "spa": 100, "spd": 100, "spe": 100 }
+    }
+  ]
+}

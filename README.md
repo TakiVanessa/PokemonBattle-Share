@@ -1,4 +1,4 @@
-# PokemonBattle-Share
+# PokemonBattle（RPG 线工程）
 
 宝可梦对战相关仓库：**规格与设计文档**在 [`docs/superpowers/specs/`](docs/superpowers/specs/README.md)；实现代码可按分支 / worktree 管理。
 
@@ -12,9 +12,11 @@
 RPG 实现计划：[docs/superpowers/plans/2026-03-27-rpg-battle-engine-and-ui.md](docs/superpowers/plans/2026-03-27-rpg-battle-engine-and-ui.md)。  
 后续迭代备忘：[docs/superpowers/plans/2026-03-27-rpg-iteration-backlog.md](docs/superpowers/plans/2026-03-27-rpg-iteration-backlog.md)。
 
+本目录在 `main` 上包含 **RPG 向** 实现：`engine-rpg/`（纯逻辑 + Vitest）、`web-rpg/`（Vite）、`data/rpg/`（物种缓存）、`scripts/sync-species-gen123.ts`。
+
 ## RPG 线：常用命令（在 **含 `package.json` 的 RPG 工程根目录** 执行）
 
-若使用 git worktree，一般为 `.worktrees/<branch>/` 等路径，请在该目录下执行：
+仓库根即 RPG 工程根时：
 
 ```bash
 npm install
@@ -23,9 +25,16 @@ npm run dev:rpg         # Vite 开发服，打开 web-rpg
 npm run test:rpg        # 引擎 vitest（等价于 vitest run --config vitest.config.rpg.ts）
 npm run build:rpg       # 前端生产构建
 npm run verify:rpg      # 合并前建议：test:rpg + tsc（web）+ build:rpg
+npm run test:e2e        # Playwright（需已 npx playwright install chromium）
 ```
 
-首次若无 `species.json`，S0 会提示错误；按上述 `sync:species` 生成即可。
+首次若无 `species.json`，S0 会提示错误；按上述 `sync:species` 生成即可。也可仅用 `data/rpg/species.sample.json` 做引擎小样本测试。
+
+| 命令 | 说明 |
+|------|------|
+| `npm run dev:rpg` | 启动 Vite（`web-rpg`） |
+| `npm run build:rpg` | 构建到 `dist-rpg/`（会先尝试拷贝 `species.json` 到 `web-rpg/public/data/rpg/`） |
+| `npm run verify:rpg` | **合并前建议**：单测 + 前端类型检查 + 生产构建 |
 
 ## 远程仓库
 

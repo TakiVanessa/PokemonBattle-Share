@@ -1,0 +1,21 @@
+{
+  "name": "pokemon-battle",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rpg": "vitest run --config ./vitest.config.rpg.ts",
+    "sync:species": "tsx scripts/sync-species-gen123.ts",
+    "dev:rpg": "vite --config ./vite.config.rpg.ts",
+    "prebuild:rpg": "node ./scripts/prepare-web-public-data.mjs",
+    "build:rpg": "npm run prebuild:rpg && vite build --config ./vite.config.rpg.ts",
+    "verify:rpg": "npm run test:rpg && npx tsc -p tsconfig.web-rpg.json && npm run build:rpg",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "vite": "^6.2.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.9"
+  }
+}
