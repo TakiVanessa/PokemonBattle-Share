@@ -1,0 +1,61 @@
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.45;
+  color: #1a1a1a;
+  background: #f4f4f5;
+}
+
+#app {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.boot h1 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.boot .meta {
+  font-size: 0.875rem;
+  color: #52525b;
+  margin-bottom: 1rem;
+}
+
+.boot.ok {
+  padding: 1rem;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  border-radius: 0.5rem;
+}
+
+.boot.err {
+  padding: 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+}
+
+.boot.err .msg {
+  margin: 0.5rem 0 1rem;
+  word-break: break-word;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid #d4d4d8;
+  background: #fff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f4f4f5;
+}
+
+button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
