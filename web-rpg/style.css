@@ -266,6 +266,224 @@ button:focus-visible,
   min-width: 8rem;
 }
 
+/* 抽卡逐张展示（全屏遮罩） */
+.draft-reveal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(8, 10, 24, 0.88);
+  backdrop-filter: blur(10px);
+  animation: draft-reveal-fade-in 0.35s ease;
+}
+
+.draft-reveal-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes draft-reveal-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.draft-reveal-card {
+  position: relative;
+  z-index: 1;
+  max-width: 22rem;
+  width: 100%;
+  text-align: center;
+  padding: 1.75rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(165deg, rgba(102, 126, 234, 0.35), rgba(15, 15, 30, 0.92));
+  border: 1px solid rgba(254, 202, 87, 0.35);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  animation: draft-reveal-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes draft-reveal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.draft-reveal-step {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.draft-reveal-art {
+  display: block;
+  margin: 0 auto 0.75rem;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+}
+
+.draft-reveal-overlay--mythical .draft-reveal-fx {
+  background:
+    radial-gradient(circle at 18% 28%, rgba(168, 85, 247, 0.55) 0%, transparent 38%),
+    radial-gradient(circle at 82% 72%, rgba(236, 72, 153, 0.45) 0%, transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.2) 0%, transparent 55%);
+  animation: draft-reveal-sparkle-shift 2.5s ease-in-out infinite;
+}
+
+@keyframes draft-reveal-sparkle-shift {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.draft-reveal-overlay--mythical .draft-reveal-art {
+  animation: draft-reveal-art-mythical 1.85s ease-in-out infinite;
+}
+
+@keyframes draft-reveal-art-mythical {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 20px rgba(168, 85, 247, 0.45));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 36px rgba(192, 132, 252, 0.65));
+  }
+}
+
+.draft-reveal-overlay--legendary .draft-reveal-fx {
+  background:
+    conic-gradient(from 0deg at 50% 45%, transparent 0deg, rgba(250, 204, 21, 0.12) 25deg, transparent 55deg, rgba(251, 191, 36, 0.1) 120deg, transparent 200deg),
+    radial-gradient(ellipse 90% 70% at 50% 22%, rgba(250, 204, 21, 0.45) 0%, transparent 52%);
+  animation: draft-reveal-legendary-spin 5s linear infinite;
+}
+
+@keyframes draft-reveal-legendary-spin {
+  from {
+    transform: rotate(0deg) scale(1.15);
+  }
+  to {
+    transform: rotate(360deg) scale(1.15);
+  }
+}
+
+.draft-reveal-overlay--legendary .draft-reveal-art {
+  animation: draft-reveal-art-legendary 2.1s ease-in-out infinite;
+}
+
+@keyframes draft-reveal-art-legendary {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 22px rgba(250, 204, 21, 0.4));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 48px rgba(253, 224, 71, 0.55));
+  }
+}
+
+.draft-reveal-name {
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(254, 202, 87, 0.35);
+}
+
+.draft-reveal-hint {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.draft-reveal-tag {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.draft-reveal-tag--mythical {
+  color: #e9d5ff;
+  text-shadow: 0 0 24px rgba(168, 85, 247, 0.9);
+}
+
+.draft-reveal-tag--legendary {
+  color: #fef08a;
+  text-shadow: 0 0 28px rgba(250, 204, 21, 0.95);
+}
+
+.draft-reveal-overlay--mythical {
+  background: radial-gradient(ellipse 120% 85% at 50% 20%, rgba(168, 85, 247, 0.42), rgba(8, 10, 24, 0.93));
+  animation: draft-reveal-fade-in 0.35s ease, draft-reveal-mythical-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes draft-reveal-mythical-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.12);
+  }
+}
+
+.draft-reveal-overlay--mythical .draft-reveal-card {
+  border-color: rgba(192, 132, 252, 0.65);
+  background: linear-gradient(165deg, rgba(147, 51, 234, 0.4), rgba(15, 15, 30, 0.95));
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 0 56px rgba(168, 85, 247, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+.draft-reveal-overlay--legendary {
+  background: radial-gradient(ellipse 130% 90% at 50% 12%, rgba(250, 204, 21, 0.38), rgba(8, 10, 24, 0.93));
+  animation: draft-reveal-fade-in 0.35s ease, draft-reveal-legendary-glow 2.2s ease-in-out infinite;
+}
+
+@keyframes draft-reveal-legendary-glow {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.18);
+  }
+}
+
+.draft-reveal-overlay--legendary .draft-reveal-card {
+  border-color: rgba(253, 224, 71, 0.75);
+  background: linear-gradient(165deg, rgba(234, 179, 8, 0.42), rgba(15, 15, 30, 0.95));
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 0 64px rgba(250, 204, 21, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+.draft-reveal-overlay--legendary .draft-reveal-name {
+  color: #fef9c3;
+  text-shadow: 0 0 28px rgba(250, 204, 21, 0.55);
+}
+
 /* Battle */
 .battle {
   display: flex;
@@ -317,16 +535,7 @@ button:focus-visible,
   border: 1px solid var(--glass-border);
 }
 
-.battle-side.is-opponent {
-  order: 0;
-}
-
-.battle-side.is-self {
-  order: 2;
-}
-
 .battle-vs {
-  order: 1;
   align-self: center;
   font-size: 1.5rem;
   font-weight: 800;
@@ -359,8 +568,108 @@ button:focus-visible,
   background: radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.08), transparent 70%);
 }
 
-.battle-side.is-opponent .poke-sprite {
+.battle-side.is-opponent .poke-sprite-wrap {
   transform: scaleX(-1);
+}
+
+/* 对战卡：传说 / 幻兽（与抽卡 reveal 同档视觉，略收敛在卡内） */
+.poke-rarity-tag {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.poke-rarity-tag--legendary {
+  color: #fef08a;
+  text-shadow: 0 0 20px rgba(250, 204, 21, 0.85);
+}
+
+.poke-rarity-tag--mythical {
+  color: #e9d5ff;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.85);
+}
+
+.battle-side--legendary {
+  position: relative;
+  border-color: rgba(253, 224, 71, 0.55);
+  box-shadow:
+    0 0 36px rgba(250, 204, 21, 0.22),
+    inset 0 0 0 1px rgba(253, 224, 71, 0.15);
+  animation: battle-tier-ambient-legendary 2.2s ease-in-out infinite;
+}
+
+.battle-side--legendary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    conic-gradient(from 0deg at 50% 45%, transparent 0deg, rgba(250, 204, 21, 0.1) 25deg, transparent 55deg, rgba(251, 191, 36, 0.08) 120deg, transparent 200deg),
+    radial-gradient(ellipse 90% 70% at 50% 18%, rgba(250, 204, 21, 0.28) 0%, transparent 52%);
+  opacity: 0.9;
+  animation: draft-reveal-legendary-spin 8s linear infinite;
+}
+
+.battle-side--legendary .poke-display {
+  position: relative;
+  z-index: 1;
+}
+
+.battle-side--legendary .poke-sprite {
+  animation: draft-reveal-art-legendary 2.1s ease-in-out infinite;
+}
+
+.battle-side--mythical {
+  position: relative;
+  border-color: rgba(192, 132, 252, 0.55);
+  box-shadow:
+    0 0 36px rgba(168, 85, 247, 0.22),
+    inset 0 0 0 1px rgba(192, 132, 252, 0.18);
+  animation: battle-tier-ambient-mythical 2.4s ease-in-out infinite;
+}
+
+.battle-side--mythical::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 28%, rgba(168, 85, 247, 0.35) 0%, transparent 40%),
+    radial-gradient(circle at 82% 72%, rgba(236, 72, 153, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.12) 0%, transparent 55%);
+  animation: draft-reveal-sparkle-shift 2.5s ease-in-out infinite;
+}
+
+.battle-side--mythical .poke-display {
+  position: relative;
+  z-index: 1;
+}
+
+.battle-side--mythical .poke-sprite {
+  animation: draft-reveal-art-mythical 1.85s ease-in-out infinite;
+}
+
+@keyframes battle-tier-ambient-legendary {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.06);
+  }
+}
+
+@keyframes battle-tier-ambient-mythical {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.05);
+  }
 }
 
 .poke-sprite {
@@ -373,7 +682,51 @@ button:focus-visible,
 .poke-name {
   font-weight: 700;
   font-size: 1rem;
-  text-transform: capitalize;
+}
+
+.poke-level {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.poke-type-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+  margin: 0 0 0.25rem;
+}
+
+.poke-type-chip {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.12em 0.45em;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.battle-loading.panel {
+  text-align: center;
+  padding: 2rem 1.25rem;
+}
+
+.battle-loading-msg {
+  margin: 0 0 0.5rem;
+}
+
+.battle-loading-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.move-pool-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem;
+  text-align: center;
 }
 
 .hpbar {
@@ -471,13 +824,201 @@ button:focus-visible,
   opacity: 0.4;
 }
 
+.move-line-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  width: 100%;
+}
+
 .move-line {
   font-weight: 700;
+  flex: 1;
+  min-width: 0;
+}
+
+.move-stab-badge {
+  flex-shrink: 0;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.15em 0.4em;
+  border-radius: 999px;
+  color: #fef08a;
+  background: rgba(250, 204, 21, 0.2);
+  border: 1px solid rgba(250, 204, 21, 0.45);
 }
 
 .move-pow {
   font-size: 0.72rem;
   opacity: 0.85;
+}
+
+/* 招式属性配色（与 PokeAPI type 名对应） */
+.move-btn.move-type--normal {
+  border-color: #a8a878;
+  background: linear-gradient(145deg, rgba(168, 168, 120, 0.38), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--fire {
+  border-color: #f08030;
+  background: linear-gradient(145deg, rgba(240, 128, 48, 0.42), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--water {
+  border-color: #6890f0;
+  background: linear-gradient(145deg, rgba(104, 144, 240, 0.42), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--electric {
+  border-color: #f8d030;
+  background: linear-gradient(145deg, rgba(248, 208, 48, 0.42), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--grass {
+  border-color: #78c850;
+  background: linear-gradient(145deg, rgba(120, 200, 80, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--ice {
+  border-color: #98d8d8;
+  background: linear-gradient(145deg, rgba(152, 216, 216, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--fighting {
+  border-color: #c03028;
+  background: linear-gradient(145deg, rgba(192, 48, 40, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--poison {
+  border-color: #a040a0;
+  background: linear-gradient(145deg, rgba(160, 64, 160, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--ground {
+  border-color: #e0c068;
+  background: linear-gradient(145deg, rgba(224, 192, 104, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--flying {
+  border-color: #a890f0;
+  background: linear-gradient(145deg, rgba(168, 144, 240, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--psychic {
+  border-color: #f85888;
+  background: linear-gradient(145deg, rgba(248, 88, 136, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--bug {
+  border-color: #a8b820;
+  background: linear-gradient(145deg, rgba(168, 184, 32, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--rock {
+  border-color: #b8a038;
+  background: linear-gradient(145deg, rgba(184, 160, 56, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--ghost {
+  border-color: #705898;
+  background: linear-gradient(145deg, rgba(112, 88, 152, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--dragon {
+  border-color: #7038f8;
+  background: linear-gradient(145deg, rgba(112, 56, 248, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--dark {
+  border-color: #705848;
+  background: linear-gradient(145deg, rgba(112, 88, 72, 0.45), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--steel {
+  border-color: #b8b8d0;
+  background: linear-gradient(145deg, rgba(184, 184, 208, 0.4), rgba(15, 15, 30, 0.92));
+}
+.move-btn.move-type--fairy {
+  border-color: #ee99ac;
+  background: linear-gradient(145deg, rgba(238, 153, 172, 0.4), rgba(15, 15, 30, 0.92));
+}
+
+/* 卡牌上属性徽标（与招式同色体系，略淡） */
+.poke-type-chip.move-type--normal {
+  border-color: #a8a878;
+  background: linear-gradient(145deg, rgba(168, 168, 120, 0.35), rgba(15, 15, 30, 0.88));
+  color: #e8e8dc;
+}
+.poke-type-chip.move-type--fire {
+  border-color: #f08030;
+  background: linear-gradient(145deg, rgba(240, 128, 48, 0.38), rgba(15, 15, 30, 0.88));
+  color: #fecaca;
+}
+.poke-type-chip.move-type--water {
+  border-color: #6890f0;
+  background: linear-gradient(145deg, rgba(104, 144, 240, 0.38), rgba(15, 15, 30, 0.88));
+  color: #dbeafe;
+}
+.poke-type-chip.move-type--electric {
+  border-color: #f8d030;
+  background: linear-gradient(145deg, rgba(248, 208, 48, 0.38), rgba(15, 15, 30, 0.88));
+  color: #fef9c3;
+}
+.poke-type-chip.move-type--grass {
+  border-color: #78c850;
+  background: linear-gradient(145deg, rgba(120, 200, 80, 0.36), rgba(15, 15, 30, 0.88));
+  color: #dcfce7;
+}
+.poke-type-chip.move-type--ice {
+  border-color: #98d8d8;
+  background: linear-gradient(145deg, rgba(152, 216, 216, 0.36), rgba(15, 15, 30, 0.88));
+  color: #ecfeff;
+}
+.poke-type-chip.move-type--fighting {
+  border-color: #c03028;
+  background: linear-gradient(145deg, rgba(192, 48, 40, 0.36), rgba(15, 15, 30, 0.88));
+  color: #fecaca;
+}
+.poke-type-chip.move-type--poison {
+  border-color: #a040a0;
+  background: linear-gradient(145deg, rgba(160, 64, 160, 0.36), rgba(15, 15, 30, 0.88));
+  color: #f5d0fe;
+}
+.poke-type-chip.move-type--ground {
+  border-color: #e0c068;
+  background: linear-gradient(145deg, rgba(224, 192, 104, 0.36), rgba(15, 15, 30, 0.88));
+  color: #fef3c7;
+}
+.poke-type-chip.move-type--flying {
+  border-color: #a890f0;
+  background: linear-gradient(145deg, rgba(168, 144, 240, 0.36), rgba(15, 15, 30, 0.88));
+  color: #ede9fe;
+}
+.poke-type-chip.move-type--psychic {
+  border-color: #f85888;
+  background: linear-gradient(145deg, rgba(248, 88, 136, 0.36), rgba(15, 15, 30, 0.88));
+  color: #fce7f3;
+}
+.poke-type-chip.move-type--bug {
+  border-color: #a8b820;
+  background: linear-gradient(145deg, rgba(168, 184, 32, 0.36), rgba(15, 15, 30, 0.88));
+  color: #ecfccb;
+}
+.poke-type-chip.move-type--rock {
+  border-color: #b8a038;
+  background: linear-gradient(145deg, rgba(184, 160, 56, 0.36), rgba(15, 15, 30, 0.88));
+  color: #fef3c7;
+}
+.poke-type-chip.move-type--ghost {
+  border-color: #705898;
+  background: linear-gradient(145deg, rgba(112, 88, 152, 0.36), rgba(15, 15, 30, 0.88));
+  color: #e9d5ff;
+}
+.poke-type-chip.move-type--dragon {
+  border-color: #7038f8;
+  background: linear-gradient(145deg, rgba(112, 56, 248, 0.36), rgba(15, 15, 30, 0.88));
+  color: #e9d5ff;
+}
+.poke-type-chip.move-type--dark {
+  border-color: #705848;
+  background: linear-gradient(145deg, rgba(112, 88, 72, 0.4), rgba(15, 15, 30, 0.88));
+  color: #e7e5e4;
+}
+.poke-type-chip.move-type--steel {
+  border-color: #b8b8d0;
+  background: linear-gradient(145deg, rgba(184, 184, 208, 0.36), rgba(15, 15, 30, 0.88));
+  color: #e4e4f0;
+}
+.poke-type-chip.move-type--fairy {
+  border-color: #ee99ac;
+  background: linear-gradient(145deg, rgba(238, 153, 172, 0.36), rgba(15, 15, 30, 0.88));
+  color: #fce7f3;
 }
 
 .battle-err {

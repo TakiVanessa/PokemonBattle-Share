@@ -49,11 +49,21 @@ interface PokemonSpeciesPayload {
   name: string;
   generation: { url: string };
   varieties: { is_default: boolean; pokemon: { url: string } }[];
+  names: { name: string; language: { name: string } }[];
+  is_legendary: boolean;
+  is_mythical: boolean;
+}
+
+function chineseNameFromSpecies(sp: PokemonSpeciesPayload): string | undefined {
+  const zh = sp.names?.find((n) => n.language.name === "zh-Hans");
+  const zht = sp.names?.find((n) => n.language.name === "zh-Hant");
+  return zh?.name ?? zht?.name;
 }
 
 interface PokemonPayload {
   id: number;
   stats: { base_stat: number; stat: { name: string } }[];
+  types: { slot: number; type: { name: string } }[];
 }
 
 function generationNumberFromUrl(url: string): number {
@@ -113,11 +123,20 @@ async function main(): Promise<void> {
       const pokeId = pokemonIdFromUrl(def.pokemon.url);
       const pk = await fetchJson<PokemonPayload>(`${BASE}/pokemon/${pokeId}`);
       const stats = statsFromPokemon(pk);
+      const nameZh = chineseNameFromSpecies(sp);
+      const types = pk.types
+        .slice()
+        .sort((a, b) => a.slot - b.slot)
+        .map((t) => t.type.name);
       byId.set(sp.id, {
         id: sp.id,
         name_key: sp.name,
+        ...(nameZh !== undefined ? { name_zh: nameZh } : {}),
         generation: genNum,
         stats,
+        types,
+        is_legendary: sp.is_legendary,
+        is_mythical: sp.is_mythical,
       });
       if ((i + 1) % 50 === 0) {
         console.error(`[sync] gen ${gen}: ${i + 1}/${list.length}`);

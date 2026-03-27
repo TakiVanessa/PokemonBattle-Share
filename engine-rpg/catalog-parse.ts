@@ -55,6 +55,33 @@ function assertSpeciesRecord(raw: unknown, index: number): SpeciesRecord {
   if (typeof o.name_key === "string") {
     rec.name_key = o.name_key;
   }
+  if (typeof o.name_zh === "string") {
+    rec.name_zh = o.name_zh;
+  }
+  if (o.types !== undefined) {
+    if (!Array.isArray(o.types)) {
+      throw new Error(`species[${index}].types must be an array`);
+    }
+    for (let ti = 0; ti < o.types.length; ti++) {
+      const t = o.types[ti];
+      if (typeof t !== "string" || t.length === 0) {
+        throw new Error(`species[${index}].types[${ti}] must be a non-empty string`);
+      }
+    }
+    rec.types = o.types as string[];
+  }
+  if (o.is_legendary !== undefined) {
+    if (typeof o.is_legendary !== "boolean") {
+      throw new Error(`species[${index}].is_legendary must be a boolean`);
+    }
+    rec.is_legendary = o.is_legendary;
+  }
+  if (o.is_mythical !== undefined) {
+    if (typeof o.is_mythical !== "boolean") {
+      throw new Error(`species[${index}].is_mythical must be a boolean`);
+    }
+    rec.is_mythical = o.is_mythical;
+  }
   return rec;
 }
 

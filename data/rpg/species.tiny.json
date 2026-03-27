@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "species": [
+    {
+      "id": 1,
+      "name_key": "a",
+      "generation": 1,
+      "types": ["normal"],
+      "stats": { "hp": 10, "atk": 10, "def": 10, "spa": 10, "spd": 10, "spe": 10 }
+    },
+    {
+      "id": 2,
+      "name_key": "b",
+      "generation": 1,
+      "types": ["normal"],
+      "stats": { "hp": 10, "atk": 10, "def": 10, "spa": 10, "spd": 10, "spe": 10 }
+    },
+    {
+      "id": 3,
+      "name_key": "c",
+      "generation": 1,
+      "types": ["normal"],
+      "stats": { "hp": 10, "atk": 10, "def": 10, "spa": 10, "spd": 10, "spe": 10 }
+    }
+  ]
+}

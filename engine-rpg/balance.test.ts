@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { effectiveHp, effectiveSpeed } from "./balance.js";
+import { effectiveHp, effectiveSpeed, statsAtLevel } from "./balance.js";
 import type { SpeciesStats } from "./types.js";
 
 describe("effectiveHp / effectiveSpeed", () => {
@@ -51,5 +51,20 @@ describe("effectiveHp / effectiveSpeed", () => {
     };
     expect(effectiveHp(zeroHp)).toBeGreaterThanOrEqual(1);
     expect(effectiveSpeed(zeroSpe)).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe("statsAtLevel", () => {
+  it("uses Gen III formula at L50 with IV=0 EV=0 (Geodude-like HP)", () => {
+    const base: SpeciesStats = {
+      hp: 40,
+      atk: 80,
+      def: 100,
+      spa: 30,
+      spd: 30,
+      spe: 20,
+    };
+    const s = statsAtLevel(base, 50);
+    expect(s.hp).toBe(100);
   });
 });

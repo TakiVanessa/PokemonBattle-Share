@@ -24,19 +24,30 @@ function serveRepoDataRpgPlugin() {
           next();
           return;
         }
-        const file = path.join(repoDataRpg, rel);
-        if (!file.startsWith(repoDataRpg)) {
-          next();
+        const trySend = (relPath: string): boolean => {
+          const file = path.join(repoDataRpg, relPath);
+          if (!file.startsWith(repoDataRpg)) {
+            return false;
+          }
+          try {
+            const data = fs.readFileSync(file);
+            res.setHeader("Content-Type", "application/json; charset=utf-8");
+            res.end(data);
+            return true;
+          } catch {
+            return false;
+          }
+        };
+        if (trySend(rel)) {
           return;
         }
-        fs.readFile(file, (err, data) => {
-          if (err) {
-            next();
-            return;
-          }
-          res.setHeader("Content-Type", "application/json; charset=utf-8");
-          res.end(data);
-        });
+        if (rel === "species.json" && trySend("species.sample.json")) {
+          console.warn(
+            "[serve-repo-data-rpg] data/rpg/species.json 缺失，已用 species.sample.json 代替（请运行 npm run sync:species）",
+          );
+          return;
+        }
+        next();
       });
     },
   };
@@ -45,6 +56,10 @@ function serveRepoDataRpgPlugin() {
 export default defineConfig({
   root: path.join(__dirname, "web-rpg"),
   publicDir: "public",
+  /** 固定 IPv4，避免本机 `localhost` 解析到 ::1 与 127.0.0.1 混用连错端口。端口仍以终端为准（占用时会顺延）。 */
+  server: {
+    host: "127.0.0.1",
+  },
   resolve: {
     alias: {
       "engine-rpg": path.resolve(__dirname, "engine-rpg"),

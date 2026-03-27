@@ -1,19 +1,25 @@
-import { effectiveHp, effectiveSpeed } from "./balance.js";
+import {
+  DEFAULT_BATTLE_LEVEL,
+  effectiveHp,
+  effectiveSpeed,
+} from "./balance.js";
+import {
+  buildPlaceholderMoves,
+  type MovePlaceholder,
+} from "./move-pool.js";
 import type { SpeciesId, SpeciesStats } from "./types.js";
+import { typeEffectivenessMultiplier } from "./type-chart.js";
 
 export type PlayerId = "P0" | "P1";
 
-/** 可调伤害常数（MVP 单公式）。 */
-export const K_DAMAGE = 0.5;
-export const K_DEF = 0.3;
-
-export interface MovePlaceholder {
-  power: number;
-}
+export type { MovePlaceholder };
+export { buildPlaceholderMoves };
 
 export interface BattlePokemon {
   instanceId: number;
   speciesId: SpeciesId;
+  /** 一至两个属性（小写，与 PokeAPI 一致），用于属性相克。 */
+  types: readonly string[];
   maxHp: number;
   currentHp: number;
   /** 用于出手顺序与防御项。 */
@@ -43,6 +49,7 @@ let nextInstanceId = 1;
 function cloneMon(m: BattlePokemon): BattlePokemon {
   return {
     ...m,
+    types: [...m.types],
     stats: { ...m.stats },
     moves: [
       { ...m.moves[0]! },
@@ -68,21 +75,14 @@ export function cloneBattleState(state: RpgBattleState): RpgBattleState {
   };
 }
 
-function defaultMoves(): BattlePokemon["moves"] {
-  return [
-    { power: 40 },
-    { power: 40 },
-    { power: 40 },
-    { power: 40 },
-  ] as BattlePokemon["moves"];
-}
-
 function buildMon(input: {
   speciesId: SpeciesId;
   stats: SpeciesStats;
+  types?: readonly string[];
   moves?: readonly MovePlaceholder[];
 }): BattlePokemon {
   const maxHp = effectiveHp(input.stats);
+  const types = input.types?.length ? input.types : (["normal"] as const);
   const moves =
     input.moves && input.moves.length === 4
       ? ([
@@ -91,10 +91,11 @@ function buildMon(input: {
           { ...input.moves[2]! },
           { ...input.moves[3]! },
         ] as BattlePokemon["moves"])
-      : defaultMoves();
+      : buildPlaceholderMoves(types, input.speciesId);
   return {
     instanceId: nextInstanceId++,
     speciesId: input.speciesId,
+    types: [...types],
     maxHp,
     currentHp: maxHp,
     stats: { ...input.stats },
@@ -106,8 +107,18 @@ function buildMon(input: {
  * 双方各 6 只：首发出战，其余按 bench 顺序候场。
  */
 export function initBattle(
-  p0Team: readonly { speciesId: SpeciesId; stats: SpeciesStats; moves?: readonly MovePlaceholder[] }[],
-  p1Team: readonly { speciesId: SpeciesId; stats: SpeciesStats; moves?: readonly MovePlaceholder[] }[],
+  p0Team: readonly {
+    speciesId: SpeciesId;
+    stats: SpeciesStats;
+    types?: readonly string[];
+    moves?: readonly MovePlaceholder[];
+  }[],
+  p1Team: readonly {
+    speciesId: SpeciesId;
+    stats: SpeciesStats;
+    types?: readonly string[];
+    moves?: readonly MovePlaceholder[];
+  }[],
 ): RpgBattleState {
   if (p0Team.length !== 6 || p1Team.length !== 6) {
     throw new Error("initBattle requires exactly 6 Pokémon per side");
@@ -147,13 +158,45 @@ export function speedOrderFirst(
   return "P0";
 }
 
+/**
+ * 伤害（第三世代起能力值体系 + 属性相克倍率；无 STAB/随机数）：
+ * 基础 = floor( floor( floor(2×L/5+2) × P × A / D ) / 50 ) + 2
+ * - 物理：A=atk，D=def
+ * - 特殊：A=spa，D=spd
+ * - 变化类：0
+ * 最终伤害 = max(1, floor(基础 × 属性倍率))；倍率为 0 时伤害为 0。
+ * 属性表见 `type-chart.ts`（与主系列当前对战一致）。
+ */
 export function computeDamage(
   movePower: number,
-  defenderStats: Pick<SpeciesStats, "def">,
+  damageCategory: MovePlaceholder["damage_category"],
+  attackerStats: SpeciesStats,
+  defenderStats: SpeciesStats,
+  level: number = DEFAULT_BATTLE_LEVEL,
+  typeContext?: { moveType: string; defenderTypes: readonly string[] },
 ): number {
-  const raw = Math.floor(movePower * K_DAMAGE);
-  const defenseTerm = Math.floor(defenderStats.def * K_DEF);
-  return Math.max(1, raw - defenseTerm);
+  if (damageCategory === "status" || movePower <= 0) {
+    return 0;
+  }
+  const L = Math.max(1, Math.min(100, Math.floor(level)));
+  const P = movePower;
+  const mod = Math.floor((2 * L) / 5) + 2;
+  let inner: number;
+  if (damageCategory === "physical") {
+    const A = attackerStats.atk;
+    const D = Math.max(1, defenderStats.def);
+    inner = Math.floor((mod * P * A) / D);
+  } else {
+    const A = attackerStats.spa;
+    const D = Math.max(1, defenderStats.spd);
+    inner = Math.floor((mod * P * A) / D);
+  }
+  const base = Math.max(1, Math.floor(inner / 50) + 2);
+  const mult = typeContext
+    ? typeEffectivenessMultiplier(typeContext.moveType, typeContext.defenderTypes)
+    : 1;
+  if (mult === 0) return 0;
+  return Math.max(1, Math.floor(base * mult));
 }
 
 function promoteBench(side: Side): void {
@@ -188,7 +231,14 @@ function tryAttack(
   if (!defender.active || defender.active.currentHp <= 0) return;
   const move = attacker.active.moves[moveIndex];
   if (!move) return;
-  const dmg = computeDamage(move.power, defender.active.stats);
+  const dmg = computeDamage(
+    move.power,
+    move.damage_category,
+    attacker.active.stats,
+    defender.active.stats,
+    DEFAULT_BATTLE_LEVEL,
+    { moveType: move.type, defenderTypes: defender.active.types },
+  );
   applyDamageToActive(defender, dmg);
 }
 

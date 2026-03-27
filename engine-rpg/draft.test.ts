@@ -10,6 +10,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const speciesJsonPath = join(__dirname, "..", "data", "rpg", "species.json");
 const speciesSamplePath = join(__dirname, "..", "data", "rpg", "species.sample.json");
+const speciesTinyPath = join(__dirname, "..", "data", "rpg", "species.tiny.json");
 
 describe("draftSix", () => {
   it("draws 6 unique ids from large pool, all in generation filter pool", () => {
@@ -30,8 +31,8 @@ describe("draftSix", () => {
     }
   });
 
-  it("returns Err when pool has fewer than 6 species (sample catalog)", () => {
-    const catalog = loadCatalog(speciesSamplePath);
+  it("returns Err when pool has fewer than 6 species (tiny catalog)", () => {
+    const catalog = loadCatalog(speciesTinyPath);
     const result = draftSix({ seed: 1, catalog });
     expect(result.ok).toBe(false);
     if (result.ok) {

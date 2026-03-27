@@ -24,7 +24,7 @@ describe("loadCatalog", () => {
     const catalog = loadCatalog(samplePath);
     const ids123 = catalog.allIdsInGenerations([1, 2, 3]);
     expect(ids123.length).toBeGreaterThanOrEqual(1);
-    expect(ids123.length).toBe(3);
+    expect(ids123.length).toBe(6);
   });
 
   it("get returns record by id", () => {
@@ -38,8 +38,8 @@ describe("loadCatalog", () => {
 
   it("allIdsInGenerations filters by generation allowlist", () => {
     const catalog = loadCatalog(samplePath);
-    expect(catalog.allIdsInGenerations([1])).toEqual([1, 25]);
+    expect(catalog.allIdsInGenerations([1])).toEqual([1, 4, 7, 25, 151]);
     expect(catalog.allIdsInGenerations([3])).toEqual([252]);
-    expect(catalog.allIdsInGenerations([1, 2, 3])).toEqual([1, 25, 252]);
+    expect(catalog.allIdsInGenerations([1, 2, 3])).toEqual([1, 4, 7, 25, 151, 252]);
   });
 });
