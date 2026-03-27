@@ -2,7 +2,7 @@
 
 **版本**：0.2（已纳入部分拍板项；**仍预期频繁修订**，未到冻结版）  
 **日期**：2026-03-27（0.2 修订）  
-**关联**：[表现层与 IP](./2026-03-25-presentation-and-ip.md)、[卡牌数据与版本](./2026-03-25-card-data-and-versioning.md)  
+**关联**：[表现层与 IP](./2026-03-25-presentation-and-ip.md)、[卡牌数据与版本](./2026-03-25-card-data-and-versioning.md)、[效果管线与招式扩展](./2026-03-27-rpg-battle-effects-pipeline-design.md)（Task 6 边界与分阶段）  
 **与旧线关系**：本文描述 **「宝可梦式 1v1、开局六只、队列出战」** 新产品线；与既有 **PTCG 向 MVP 热座 spec** 并行存在；实现时可新起 `engine-rpg/` 或独立包，避免两套规则混在同一 `applyCommand` 树里。
 
 **无专职 UI/UX 时**：实现与迭代界面应遵循 Cursor 项目技能 **`pokemon-rpg-ui-ux-proxy`**（见仓库 `.cursor/skills/`），由代理补齐线框、信息架构与交互检查清单。
@@ -139,7 +139,7 @@
 ## 9. 不在本文范围（后续 spec）
 
 - 手动换人、道具、场地、极巨化 / Mega。  
-- 完整异常状态机与技能效果 DSL。  
+- 完整异常状态机与技能效果 DSL（**分层与落地顺序**见 [效果管线与招式扩展](./2026-03-27-rpg-battle-effects-pipeline-design.md)）。  
 - 联机同步与反作弊。
 
 ---
