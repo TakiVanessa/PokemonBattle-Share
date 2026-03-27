@@ -2,6 +2,9 @@
 
 node_modules/
 
+# PokeAPI 全量缓存（由 `npm run sync:species` 生成）
+data/rpg/species.json
+
 .DS_Store
 *.swp
 *.swo
