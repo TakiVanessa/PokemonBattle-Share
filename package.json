@@ -1,0 +1,12 @@
+{
+  "name": "pokemon-battle",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rpg": "vitest run --config ./vitest.config.rpg.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.9"
+  }
+}
