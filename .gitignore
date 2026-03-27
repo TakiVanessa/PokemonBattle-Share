@@ -2,6 +2,9 @@
 
 node_modules/
 dist-rpg/
+test-results/
+playwright-report/
+playwright/.cache/
 
 # PokeAPI 全量缓存（由 `npm run sync:species` 生成）
 data/rpg/species.json

@@ -23,6 +23,7 @@ npm run sync:species
 | `npm run build:rpg` | 构建到 `dist-rpg/`（会先尝试拷贝 `species.json` 到 `web-rpg/public/data/rpg/`） |
 | `npm run verify:rpg` | **合并前建议**：单测 + 前端类型检查 + 生产构建（与 CI 门禁一致） |
 | `npm run test:rpg` | `vitest run --config vitest.config.rpg.ts` |
+| `npm run test:e2e` | Playwright：启动 dev 服并截图 `test-results/web-rpg-draft.png`（需已 `npx playwright install chromium`） |
 | `npm run sync:species` | 拉取 PokeAPI，写入 `data/rpg/species.json` |
 
 ## 远程仓库

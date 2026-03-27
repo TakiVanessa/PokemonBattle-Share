@@ -9,11 +9,11 @@ export function mountResult(
   onPlayAgain: () => void,
 ): void {
   root.innerHTML = `
-    <section class="result" aria-live="polite">
-      <h1>对局结束</h1>
+    <section class="result panel" aria-live="polite">
+      <h1>🏆 对局结束</h1>
       <p class="result-winner">胜方：<strong>${winner}</strong></p>
       <div class="result-actions">
-        <button type="button" data-again>再来一局</button>
+        <button type="button" class="btn btn-primary" data-again>再来一局</button>
       </div>
     </section>`;
   root.querySelector("[data-again]")?.addEventListener("click", () => {

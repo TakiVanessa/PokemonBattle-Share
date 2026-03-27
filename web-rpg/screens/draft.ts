@@ -1,6 +1,8 @@
 import { draftSix } from "engine-rpg/draft.js";
 import type { Catalog, SpeciesId } from "engine-rpg/types.js";
 
+import { officialArtworkUrl } from "../lib/sprite-url.js";
+
 export type PlayerId = "P0" | "P1";
 
 export type DraftTeams = { p0: SpeciesId[]; p1: SpeciesId[] };
@@ -43,8 +45,10 @@ export function mountDraft(
 
     root.innerHTML = `
       <section class="draft" aria-labelledby="draft-title">
-        <h1 id="draft-title">组队（第 1～3 世代）</h1>
-        <p class="draft-meta">卡池：第 1～3 世代 · 双方各 6 只、物种不重复（由引擎保证）</p>
+        <header class="panel" style="padding:1rem 1.25rem;margin-bottom:0.5rem;">
+          <h1 id="draft-title">🎴 组队</h1>
+          <p class="draft-meta">卡池：第 1～3 世代 · 双方各 6 只 · 物种不重复（引擎保证）</p>
+        </header>
         <div class="draft-turn" aria-live="polite">
           <span class="label">当前操作方：</span>
           <strong class="who">${state.operator}</strong>
@@ -55,16 +59,16 @@ export function mountDraft(
             <h2>P0</h2>
             <div class="draft-grid" aria-label="P0 队伍">${p0Cards}</div>
             <div class="draft-actions">
-              <button type="button" data-gen-p0 ${canGenP0 ? "" : "disabled"}>生成 6 只</button>
-              <button type="button" data-confirm-p0 ${canConfirmP0 ? "" : "disabled"}>确认，交给对方</button>
+              <button type="button" class="btn btn-primary" data-gen-p0 ${canGenP0 ? "" : "disabled"}>生成 6 只</button>
+              <button type="button" class="btn btn-secondary" data-confirm-p0 ${canConfirmP0 ? "" : "disabled"}>确认，交给对方</button>
             </div>
           </div>
           <div class="draft-side">
             <h2>P1</h2>
             <div class="draft-grid" aria-label="P1 队伍">${p1Cards}</div>
             <div class="draft-actions">
-              <button type="button" data-gen-p1 ${canGenP1 ? "" : "disabled"}>生成 6 只</button>
-              <button type="button" data-confirm-p1 ${canConfirmP1 ? "" : "disabled"}>确认，完成组队</button>
+              <button type="button" class="btn btn-primary" data-gen-p1 ${canGenP1 ? "" : "disabled"}>生成 6 只</button>
+              <button type="button" class="btn btn-secondary" data-confirm-p1 ${canConfirmP1 ? "" : "disabled"}>确认，完成组队</button>
             </div>
           </div>
         </div>
@@ -114,11 +118,15 @@ function renderTeamSlots(ids: SpeciesId[] | null, catalog: Catalog): string {
   const slots = Array.from({ length: 6 }, (_, i) => {
     const id = ids?.[i];
     if (id === undefined) {
-      return `<div class="card slot empty" aria-label="空位 ${i + 1}">—</div>`;
+      return `<div class="card slot empty" aria-label="空位 ${i + 1}"><span class="slot-q">?</span></div>`;
     }
     const rec = catalog.get(id);
     const name = rec?.name_key ?? `#${id}`;
-    return `<div class="card slot filled" aria-label="位置 ${i + 1}">${escapeHtml(name)}</div>`;
+    const src = escapeHtml(officialArtworkUrl(id));
+    return `<div class="card slot filled" aria-label="位置 ${i + 1}">
+      <img class="card-thumb" src="${src}" alt="" width="48" height="48" loading="lazy" decoding="async" />
+      <span class="card-name">${escapeHtml(name)}</span>
+    </div>`;
   });
   return slots.join("");
 }

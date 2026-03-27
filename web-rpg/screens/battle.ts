@@ -10,6 +10,7 @@ import { effectiveSpeed } from "engine-rpg/balance.js";
 import type { Catalog, SpeciesId, SpeciesStats } from "engine-rpg/types.js";
 
 import type { DraftTeams } from "./draft.js";
+import { officialArtworkUrl } from "../lib/sprite-url.js";
 
 function speciesLabel(catalog: Catalog, id: SpeciesId): string {
   const rec = catalog.get(id);
@@ -39,6 +40,41 @@ function firstStrikeLabel(a0: BattlePokemon, a1: BattlePokemon): string {
   return `本回合先手：${first}（速度较高）`;
 }
 
+function hpPercent(m: BattlePokemon): number {
+  if (m.maxHp <= 0) return 0;
+  return Math.max(0, Math.min(100, Math.round((100 * m.currentHp) / m.maxHp)));
+}
+
+function hpFillClass(m: BattlePokemon): string {
+  const p = hpPercent(m);
+  if (p <= 20) return "critical";
+  if (p <= 50) return "low";
+  return "";
+}
+
+function pokePanel(side: "P0" | "P1", a: BattlePokemon, catalog: Catalog, bench: number): string {
+  const opp = side === "P1" ? "is-opponent" : "is-self";
+  const art = escapeHtml(officialArtworkUrl(a.speciesId));
+  const name = escapeHtml(speciesLabel(catalog, a.speciesId));
+  const hp = hpPercent(a);
+  const hpCls = hpFillClass(a);
+  return `
+    <div class="battle-side ${opp}" data-player="${side}">
+      <h2>${side}</h2>
+      <div class="poke-display">
+        <div class="poke-sprite-wrap">
+          <img class="poke-sprite" src="${art}" alt="" width="96" height="96" loading="lazy" decoding="async" />
+        </div>
+        <p class="poke-name">${name}</p>
+        <div class="hpbar" role="img" aria-label="HP ${a.currentHp} / ${a.maxHp}">
+          <div class="hpbar-fill ${hpCls}" style="width:${hp}%"></div>
+        </div>
+        <p class="hp-text">${a.currentHp} / ${a.maxHp}</p>
+        <p class="bench-hint">待命：${bench}</p>
+      </div>
+    </div>`;
+}
+
 /**
  * S2：1v1 对战 — 热座轮流选招，结算由引擎 applyTurn。
  */
@@ -64,7 +100,7 @@ export function mountBattle(
       return;
     }
     if (!a0 || !a1) {
-      root.innerHTML = `<section class="battle err" role="alert"><p>场上缺少活跃宝可梦</p></section>`;
+      root.innerHTML = `<section class="battle err panel" role="alert"><p>场上缺少活跃宝可梦</p></section>`;
       return;
     }
 
@@ -74,11 +110,11 @@ export function mountBattle(
 
     const p0Moves = a0.moves.map((m, i) => {
       const disabled = phase !== "p0" ? "disabled" : "";
-      return `<button type="button" class="move-btn" data-side="p0" data-idx="${i}" ${disabled}>技能 ${i + 1}（威力 ${m.power}）</button>`;
+      return `<button type="button" class="move-btn" data-side="p0" data-idx="${i}" ${disabled}><span class="move-line">技能 ${i + 1}</span><span class="move-pow">威力 ${m.power}</span></button>`;
     });
     const p1Moves = a1.moves.map((m, i) => {
       const disabled = phase !== "p1" ? "disabled" : "";
-      return `<button type="button" class="move-btn" data-side="p1" data-idx="${i}" ${disabled}>技能 ${i + 1}（威力 ${m.power}）</button>`;
+      return `<button type="button" class="move-btn" data-side="p1" data-idx="${i}" ${disabled}><span class="move-line">技能 ${i + 1}</span><span class="move-pow">威力 ${m.power}</span></button>`;
     });
 
     const turnHint =
@@ -88,28 +124,23 @@ export function mountBattle(
 
     root.innerHTML = `
       <section class="battle" aria-labelledby="battle-title">
-        <h1 id="battle-title">对战</h1>
-        <p class="battle-meta" aria-live="polite">${escapeHtml(fs)}</p>
-        <p class="battle-turn" aria-live="polite"><strong>${escapeHtml(turnHint)}</strong></p>
-        <div class="battle-field">
-          <div class="battle-side" data-player="P0">
-            <h2>P0</h2>
-            <p class="poke-name">${escapeHtml(speciesLabel(catalog, a0.speciesId))}</p>
-            <div class="hpbar" role="img" aria-label="HP ${a0.currentHp} / ${a0.maxHp}">
-              <div class="hpbar-fill" style="width:${hpPercent(a0)}%"></div>
-            </div>
-            <p class="hp-text">${a0.currentHp} / ${a0.maxHp}</p>
-            <p class="bench-hint">待命：${p0Bench}</p>
+        <header class="panel battle-header">
+          <h1 id="battle-title">⚔️ 对战</h1>
+          <p class="battle-meta" aria-live="polite">${escapeHtml(fs)}</p>
+          <p class="battle-turn" aria-live="polite"><strong>${escapeHtml(turnHint)}</strong></p>
+        </header>
+        <div class="panel battle-arena">
+          ${pokePanel("P1", a1, catalog, p1Bench)}
+          <div class="battle-vs" aria-hidden="true">VS</div>
+          ${pokePanel("P0", a0, catalog, p0Bench)}
+        </div>
+        <div class="panel move-command">
+          <div class="move-column">
+            <h3>P0 技能</h3>
             <div class="move-grid">${p0Moves.join("")}</div>
           </div>
-          <div class="battle-side" data-player="P1">
-            <h2>P1</h2>
-            <p class="poke-name">${escapeHtml(speciesLabel(catalog, a1.speciesId))}</p>
-            <div class="hpbar" role="img" aria-label="HP ${a1.currentHp} / ${a1.maxHp}">
-              <div class="hpbar-fill" style="width:${hpPercent(a1)}%"></div>
-            </div>
-            <p class="hp-text">${a1.currentHp} / ${a1.maxHp}</p>
-            <p class="bench-hint">待命：${p1Bench}</p>
+          <div class="move-column">
+            <h3>P1 技能</h3>
             <div class="move-grid">${p1Moves.join("")}</div>
           </div>
         </div>
@@ -147,11 +178,6 @@ export function mountBattle(
   };
 
   render();
-}
-
-function hpPercent(m: BattlePokemon): number {
-  if (m.maxHp <= 0) return 0;
-  return Math.max(0, Math.min(100, Math.round((100 * m.currentHp) / m.maxHp)));
 }
 
 function escapeHtml(s: string): string {
