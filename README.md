@@ -22,6 +22,7 @@ npm run sync:species    # 生成 data/rpg/species.json（需网络，默认忽�
 npm run dev:rpg         # Vite 开发服，打开 web-rpg
 npm run test:rpg        # 引擎 vitest（等价于 vitest run --config vitest.config.rpg.ts）
 npm run build:rpg       # 前端生产构建
+npm run verify:rpg      # 合并前建议：test:rpg + tsc（web）+ build:rpg
 ```
 
 首次若无 `species.json`，S0 会提示错误；按上述 `sync:species` 生成即可。
